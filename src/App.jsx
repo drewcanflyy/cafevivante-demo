@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, Calendar, Clock, Coffee, MapPin, Menu, Sun, Users, X, ChevronDown } from 'lucide-react';
-import { ADDRESS, EMAIL, FACEBOOK, FAQS, HERO_IMAGE, HOURS, INSTAGRAM, MAPS_URL, MENU_ITEMS, PHONE_DISPLAY, WHATSAPP_NUMBER } from './data/cafe';
+import { ArrowRight, BookOpen, Calendar, Clock, Coffee, MapPin, Menu, Music, Sparkles, Sun, Users, X, ChevronDown } from 'lucide-react';
+import { ADDRESS, CULTURAL_EVENTS, EMAIL, FACEBOOK, FAQS, HERO_IMAGE, HOURS, INSTAGRAM, MAPS_URL, MENU_ITEMS, PHONE_DISPLAY, WHATSAPP_NUMBER } from './data/cafe';
 
 export default function App() {
   const [openMenu, setOpenMenu] = useState(false);
@@ -28,8 +28,8 @@ export default function App() {
           </a>
           <nav className="desktop-nav">
             <a href="#menu">La Carte</a>
-            <a href="#infos">Horaires & Terrasse</a>
-            <a href="#faq">Infos pratiques</a>
+            <a href="#culture">Vie Culturelle</a>
+            <a href="#infos">Terrasse & Horaires</a>
             <a href="#contact">Localisation</a>
           </nav>
           <a className="nav-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Bonjour Café Vivant'e, je souhaite réserver une table à Tabant.")}`} target="_blank" rel="noopener noreferrer">
@@ -55,10 +55,10 @@ export default function App() {
           <img className="hero-image" src={HERO_IMAGE} alt="Café Vivant'e Tabant" />
           <div className="hero-scrim" />
           <div className="hero-content page-shell">
-            <p className="eyebrow">Tabant · Vallée des Aït Bougmez</p>
-            <h1>Un café vivant,<br />au cœur de l'Atlas.</h1>
+            <p className="eyebrow">Café Culturel · Tabant · Aït Bougmez</p>
+            <h1>Un café culturel,<br />au cœur de l'Atlas.</h1>
             <p className="hero-copy">
-              Café frais, thé aux herbes de la vallée, pâtisseries maison et terrasse ensoleillée. Ouvert du lundi au vendredi de 09:30 à 18:00.
+              Livres, musique acoustique, ateliers et cuisine locale sur terrasse ensoleillée. Un lieu d'échanges ouvert du lundi au vendredi (09:30 – 18:00).
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="#menu">Voir la carte <ArrowRight size={17} /></a>
@@ -120,6 +120,33 @@ export default function App() {
               <p className="menu-desc">{item.desc}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="culture" className="culture-section page-shell">
+        <div className="culture-banner" aria-hidden="true" />
+        <div className="section-intro">
+          <h2>Un espace culturel vivant.</h2>
+          <p>Au-delà du café, Café Vivant'e réunit voyageurs, artistes et habitants de la vallée autour de la lecture, de la musique et du partage.</p>
+        </div>
+
+        <div className="culture-grid">
+          {CULTURAL_EVENTS.map((ev, idx) => {
+            const icons = [BookOpen, Music, Sparkles];
+            const Icon = icons[idx] || Sparkles;
+            return (
+              <article key={ev.id} className="culture-card">
+                <div>
+                  <span className="culture-tag">{ev.tag}</span>
+                  <div className="tile-icon" style={{ marginBottom: '16px', background: 'var(--terracotta-soft)', color: 'var(--terracotta)' }}>
+                    <Icon size={22} />
+                  </div>
+                  <h3>{ev.title}</h3>
+                  <p>{ev.desc}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 

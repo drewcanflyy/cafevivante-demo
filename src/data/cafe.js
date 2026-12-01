@@ -10,6 +10,27 @@ export const HOURS = "Lun – Ven : 09:30 – 18:00 (Jours fériés fermé)";
 
 export const HERO_IMAGE = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80";
 
+export const CULTURAL_EVENTS = [
+  {
+    id: "lecture",
+    tag: "Tous les jours · Accès libre",
+    title: "Bibliothèque & Coin Lecture",
+    desc: "Ouvrages sur le Haut Atlas, l'architecture en pisé, la culture amazighe et la littérature francophone à consulter librement autour d'un café."
+  },
+  {
+    id: "musique",
+    tag: "Vendredi · Fin d'après-midi",
+    title: "Rencontres Musicales & Poésie",
+    desc: "Sessions acoustiques, chants traditionnels d'Aït Bougmez et échanges spontanés entre musiciens locaux et voyageurs."
+  },
+  {
+    id: "ateliers",
+    tag: "Sur programme · Campus Vivante",
+    title: "Ateliers, Ciné-Débat & Artisanat",
+    desc: "Projections documentaires, discussions culturelles et ateliers créatifs organisés avec les jeunes et les associations de la vallée."
+  }
+];
+
 export const MENU_ITEMS = [
   {
     id: "espresso-atlas",
